@@ -19,6 +19,10 @@ python build.py --serve
 
 Then open http://localhost:8000 in your browser.
 
+## Search and sharing
+
+`build.py` also adds a canonical link, social preview tags with a full image URL, Schema.org structured data (Person, ProfessionalService, WebSite), and a `sitemap.xml`. If the site's address changes, update `SITE_URL` at the top of `build.py`.
+
 ## Existing blog
 
 If this repository already has a `blog/` folder, `build.py` copies it into the site unchanged, so `/blog` keeps working. Add other folder names to `KEEP_FOLDERS` in `build.py` if needed.

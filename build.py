@@ -22,6 +22,10 @@ ROOT = Path(__file__).parent
 DIST = ROOT / "dist"
 STATIC = ROOT / "static"
 
+# The live address of the site. Used for the canonical link, social previews,
+# structured data, and the sitemap. Change it if you add a custom domain.
+SITE_URL = "https://freillamae13.github.io/ella/"
+
 # Folders that already live in this repository and should stay online,
 # such as an existing blog. They are copied into the site as they are.
 KEEP_FOLDERS = ["blog"]
@@ -45,8 +49,113 @@ def icon_svg(paths: str) -> str:
     )
 
 
+def structured_data(content: dict, page_url: str, image_url: str) -> str:
+    """Schema.org JSON-LD that tells Google and AI tools who Ella is and what she offers."""
+    site = content["site"]
+    person_id = page_url + "#person"
+    service_id = page_url + "#business"
+    location = site.get("location", "")
+    address = {
+        "@type": "PostalAddress",
+        "addressLocality": "Opol",
+        "addressRegion": "Misamis Oriental",
+        "addressCountry": "PH",
+    } if "Opol" in location else {"@type": "PostalAddress", "addressCountry": "PH"}
+
+    data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": page_url + "#website",
+                "url": page_url,
+                "name": f'{site["brand"]} | {site["full_name"]}',
+                "description": site["description"],
+                "inLanguage": "en",
+                "publisher": {"@id": person_id},
+            },
+            {
+                "@type": "Person",
+                "@id": person_id,
+                "name": site["full_name"],
+                "alternateName": ["Ella", site["brand"]],
+                "jobTitle": "SEO, AI Search Visibility and Marketing Operations Specialist",
+                "description": content["hero"]["headline"],
+                "url": page_url,
+                "image": image_url,
+                "email": "mailto:" + site["email"],
+                "sameAs": [site["linkedin"], site["blog"]],
+                "address": address,
+                "knowsAbout": [
+                    "Search engine optimization",
+                    "Answer engine optimization",
+                    "Generative engine optimization",
+                    "Local SEO",
+                    "Google Business Profile",
+                    "Marketing operations",
+                    "Project management",
+                    "Web development",
+                    "WordPress",
+                    "Python",
+                    "Custom GPTs",
+                ],
+                "alumniOf": {
+                    "@type": "CollegeOrUniversity",
+                    "name": "University of Science and Technology of Southern Philippines",
+                },
+                "memberOf": [
+                    {"@type": "Organization", "name": c["org"].split(" · ")[0]}
+                    for c in content.get("community", [])
+                ],
+            },
+            {
+                "@type": "ProfessionalService",
+                "@id": service_id,
+                "name": site["brand"],
+                "description": site["description"],
+                "url": page_url,
+                "image": image_url,
+                "email": site["email"],
+                "founder": {"@id": person_id},
+                "address": address,
+                "areaServed": "Worldwide",
+                "knowsLanguage": ["en"],
+                "hasOfferCatalog": {
+                    "@type": "OfferCatalog",
+                    "name": "Services",
+                    "itemListElement": [
+                        {
+                            "@type": "Offer",
+                            "itemOffered": {
+                                "@type": "Service",
+                                "name": s["title"],
+                                "description": s["text"],
+                                "provider": {"@id": service_id},
+                            },
+                        }
+                        for s in content["services"]
+                    ],
+                },
+            },
+        ],
+    }
+    # Escape "</" so the JSON can never close the <script> tag early.
+    return json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
+
+
+def sitemap(page_url: str) -> str:
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"  <url>\n    <loc>{page_url}</loc>\n    <lastmod>{date.today().isoformat()}</lastmod>\n  </url>\n"
+        "</urlset>\n"
+    )
+
+
 def build() -> None:
     content = json.loads((ROOT / "content.json").read_text(encoding="utf-8"))
+    page_url = SITE_URL if SITE_URL.endswith("/") else SITE_URL + "/"
+    image_url = page_url + content["site"]["photo"]
 
     env = Environment(
         loader=FileSystemLoader(ROOT / "templates"),
@@ -58,12 +167,16 @@ def build() -> None:
         **content,
         icons={name: icon_svg(paths) for name, paths in ICONS.items()},
         year=date.today().year,
+        page_url=page_url,
+        image_url=image_url,
+        json_ld=structured_data(content, page_url, image_url),
     )
 
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir()
     (DIST / "index.html").write_text(html, encoding="utf-8")
+    (DIST / "sitemap.xml").write_text(sitemap(page_url), encoding="utf-8")
 
     for item in STATIC.iterdir():
         if item.is_file():
