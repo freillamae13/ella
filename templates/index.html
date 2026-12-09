@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<meta property="og:title" content="{{ site.brand }} | {{ site.full_name }}">
+<meta property="og:description" content="{{ site.description }}">
+<meta property="og:image" content="{{ site.photo }}">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="wrap nav">
+  <a class="logo" href="#top">{{ site.brand }}<span class="dot">.</span></a>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a class="btn btn-dark" href="#contact">Book a call</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div class="hero-text">
+      <p class="eyebrow">{{ hero.eyebrow }}</p>
+      <div>
+        <h1>{{ site.brand }}</h1>
+        <p class="subtitle">{{ site.full_name }}</p>
+      </div>
+      <p class="headline">{{ hero.headline }}</p>
+      <p class="muted">{{ hero.intro }}</p>
+      <div class="buttons">
+        <a class="btn btn-accent" href="mailto:{{ site.email }}?subject=Visibility%20check">{{ hero.primary_cta }}</a>
+        <a class="btn btn-outline" href="#work">{{ hero.secondary_cta }}</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="{{ site.photo }}" alt="{{ site.photo_alt }}" width="960" height="1200">
+    </div>
+  </section>
+
+  <section class="wrap stats">
+    {% for s in stats %}
+    <div class="card"><p class="stat">{{ s.number }}</p><p class="muted small">{{ s.label }}</p></div>
+    {% endfor %}
+  </section>
+
+  <section id="services" class="dark">
+    <div class="wrap section">
+      <div class="intro">
+        <h2>What I can help with</h2>
+        <p>{{ services_intro }}</p>
+      </div>
+      <div class="grid grid-3">
+        {% for s in services %}
+        <div class="card card-dark">
+          {{ icons[s.icon] | safe }}
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="intro">
+      <h2>Ways to work together</h2>
+      <p class="muted">Start small, see how I work, and keep going only if it's useful.</p>
+    </div>
+    <div class="grid grid-3">
+      {% for o in offers %}
+      <div class="card{% if o.featured %} card-featured{% endif %}">
+        <p class="label">{{ o.label }}</p>
+        <h3>{{ o.title }}</h3>
+        <p class="muted">{{ o.text }}</p>
+        <ul>{% for p in o.points %}<li>{{ p }}</li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="work" class="tinted">
+    <div class="wrap section">
+      <h2>Selected work</h2>
+      <div class="grid grid-2">
+        {% for w in work %}
+        <article class="card">
+          <p class="label">{{ w.tag }}</p>
+          <h3>{{ w.title }}</h3>
+          <p class="muted">{{ w.text }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="wrap section about">
+    <div class="about-text">
+      <h2>{{ about.heading }}</h2>
+      {% for p in about.paragraphs %}<p>{{ p }}</p>{% endfor %}
+      <p class="eyebrow grey">Tools and languages</p>
+      <p class="small">{{ about.tools | join(" · ") }}</p>
+    </div>
+    <ol class="timeline">
+      {% for t in timeline %}
+      <li><span class="muted small">{{ t.years }}</span><strong>{{ t.role }}</strong><span class="muted small">{{ t.place }}</span></li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="wrap community">
+    <div class="card big-card">
+      <div class="intro">
+        <h2 class="h2-small">Outside client work</h2>
+        <p class="muted">{{ community_intro }}</p>
+      </div>
+      <div class="grid grid-3">
+        {% for c in community %}
+        <div class="mini"><strong>{{ c.role }}</strong><span class="muted small">{{ c.org }}</span></div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="accent">
+    <div class="wrap section">
+      <h2>{{ contact.heading }}</h2>
+      <p class="lead">{{ contact.text }}</p>
+      <div class="buttons">
+        <a class="btn btn-light" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        <a class="btn btn-ghost" href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="{{ site.blog }}" target="_blank" rel="noopener">Blog</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p><strong>{{ site.brand }}</strong> · {{ site.full_name }}</p>
+  <p>{{ site.location }} · Working with clients worldwide · © {{ year }}</p>
+</footer>
+
+</body>
+</html>

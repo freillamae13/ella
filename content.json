@@ -1,0 +1,72 @@
+{
+  "site": {
+    "brand": "ELLA",
+    "full_name": "Freilla Mae Espinola",
+    "title": "ELLA | Freilla Mae Espinola · SEO, AI Search Visibility and Marketing Operations",
+    "description": "I help small businesses get found on Google and recommended by AI tools, and keep the marketing work behind it organized and on time.",
+    "email": "freillamae13@gmail.com",
+    "linkedin": "https://linkedin.com/in/freillamae",
+    "blog": "https://freillamae13.github.io/blog",
+    "location": "Opol, Misamis Oriental, Philippines",
+    "photo": "ella-photo.jpg",
+    "photo_alt": "Ella holding a bouquet of red roses, pink and white flowers against a clear blue sky"
+  },
+  "hero": {
+    "eyebrow": "SEO · AI search visibility · Marketing operations",
+    "headline": "I help small businesses get found on Google and recommended by AI tools, and I keep the marketing work behind it organized and on time.",
+    "intro": "I started as a developer, spent six years leading project management and engineering at a digital agency, and now work directly with business owners on SEO, AI search, and marketing operations.",
+    "primary_cta": "Book a free visibility check",
+    "secondary_cta": "See my work"
+  },
+  "stats": [
+    {"number": "12+ years", "label": "in web and digital, starting as a hands-on developer"},
+    {"number": "6 years", "label": "leading project management and engineering teams"},
+    {"number": "3 regions", "label": "clients in the US, Australia, and Dubai"}
+  ],
+  "services_intro": "Most small businesses need two things right now: to show up where customers are searching, and someone who keeps the work moving.",
+  "services": [
+    {"icon": "spark", "title": "AI search visibility (AEO)", "text": "I check how ChatGPT, Gemini, and Google AI Overviews describe your business, then fix the gaps with clearer content, structured data, and the signals these tools rely on."},
+    {"icon": "pin", "title": "Local SEO and Google Business Profile", "text": "Profile optimization, service area pages, citations, and on-page SEO so customers near you find you first."},
+    {"icon": "code", "title": "Websites and development", "text": "Custom websites and WordPress builds, Python scripts, migrations, DNS, Cloudflare, email delivery, and CRM or API integrations. I've handled all of these hands-on."},
+    {"icon": "clipboard", "title": "Marketing operations partner", "text": "I organize your projects, freelancers, and deadlines, run the check-ins, and review the work before it reaches your customers."},
+    {"icon": "gear", "title": "AI workflows and custom GPTs", "text": "Custom GPTs, Python automations, and AI-assisted reporting that save your team time, like an assistant that reviews SEO work against your own checklist."},
+    {"icon": "chat", "title": "Social media and community", "text": "Content scheduling, Canva graphics, and community moderation for brands that want their pages active and safe."}
+  ],
+  "offers": [
+    {"label": "One-time", "title": "Visibility Snapshot", "text": "A check of how your business shows up on Google and in AI answers, with a list of fixes ranked by impact.", "points": ["Google Business Profile review", "AI answer check on your key searches", "Top fixes, in order"]},
+    {"label": "Project", "title": "Fix-it Sprint", "text": "Focused work on one problem: a site migration, bouncing email, a slow website, or a set of pages that need SEO cleanup.", "points": ["Clear scope before I start", "Plain-language updates", "Handover notes when it's done"]},
+    {"label": "Monthly", "title": "Marketing Partner", "text": "Ongoing SEO and AI visibility work plus marketing operations support, so one person keeps the whole picture.", "points": ["Monthly SEO and AEO work", "Project and freelancer coordination", "A clear monthly report"], "featured": true}
+  ],
+  "work": [
+    {"tag": "Brand · Website · SEO · AEO", "title": "ELVN Interiors, Dubai", "text": "I built this interior design brand's online presence from scratch, covering the design, website architecture, development, SEO, and optimization for AI tools like ChatGPT and Google AI Overviews. Authority building is ongoing."},
+    {"tag": "AI workflow · Quality control", "title": "SEO review assistant (custom GPT)", "text": "For a US digital marketing team, I built a custom GPT that reviews each page's target keyword, meta title, meta description, and H1 against its page type, service, location, and intent. It flags keyword cannibalization across pages and returns a clear verdict table."},
+    {"tag": "Project management · Agency operations", "title": "Misfit CDO Philippines", "text": "Six years leading engineering, design, and marketing teams across several client accounts at once, for clients in the US and Australia. I was the main contact between clients and the technical team, and I presented strategy to clients directly."},
+    {"tag": "Social media · Community", "title": "Very Kelly", "text": "Social media management, content creation, and community engagement for a children's media brand and musical."}
+  ],
+  "about": {
+    "heading": "A developer who moved into running the work",
+    "paragraphs": [
+      "I'm Ella. I started my career in 2013 as a developer, building websites and web applications. I still code in PHP, Python, and JavaScript. A few years in, I was leading the people who build them. As Head of Project Management and Engineering at Misfit CDO, I ran Agile workflows, kept client timelines on track, and oversaw SEO and campaign work alongside development.",
+      "That background is why I work the way I do. I can read a DNS record, trace a broken contact form, and tell you which of your pages are competing for the same keyword. Then I make sure the fix actually ships."
+    ],
+    "tools": ["Python", "PHP", "JavaScript", "HTML and CSS", "MySQL", "Git", "WordPress", "Cloudflare", "Google Business Profile", "ClickUp", "Asana", "Trello", "Notion", "Jira", "Google Workspace", "Clockify", "Canva"]
+  },
+  "timeline": [
+    {"years": "2025 to now", "role": "Freelance SEO, social media, and VA/EA support", "place": "Clients in the US and Dubai"},
+    {"years": "2019 to 2025", "role": "Head of Project Management and Engineering", "place": "Misfit CDO Philippines, Inc."},
+    {"years": "2017 to 2019", "role": "Senior Web Engineer", "place": "Misfit CDO Philippines, Inc."},
+    {"years": "2015 to 2017", "role": "Web Developer", "place": "Innovuze Inc."},
+    {"years": "2013 to 2015", "role": "Junior Software Developer", "place": "Marketics Computer Application Services"},
+    {"years": "Education", "role": "BS Information Technology", "place": "University of Science and Technology of Southern Philippines"}
+  ],
+  "community_intro": "I volunteer in tech communities across Asia and run free programming workshops for people starting with zero background.",
+  "community": [
+    {"role": "Executive Director", "org": "Python Asia Organization · 2024 to now"},
+    {"role": "Director of Operations", "org": "Python Philippines"},
+    {"role": "Community Head", "org": "Django Girls CDO · 2018 to now"}
+  ],
+  "contact": {
+    "heading": "Curious how your business shows up?",
+    "text": "Send me your website and the area you serve. I'll take a look and tell you honestly what I'd fix first."
+  }
+}
